@@ -9,7 +9,17 @@ description = 'MinIO-cleaner of outdated objects'
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-keywords = []
+keywords = [
+  "minio",
+  "cleanup",
+  "outdated",
+  "cleaner",
+  "cleaning",
+  "cleaning-script",
+  "cleaning-service",
+  "cleaning-service-automation",
+  "outdated-objects"
+]
 authors = [
   { name = "Sergei Pikhovkin", email = "s@pikhovkin.ru" },
 ]
