@@ -1,5 +1,8 @@
 FROM python:3.12.12-slim
 
+MAINTAINER Sergei Pikhovkin
+LABEL org.opencontainers.image.source=https://github.com/pikhovkin/minio-cleaner
+
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     SETTINGS_FILES_FOR_DYNACONF=/app/minio_cleaner/conf_log.yml \
