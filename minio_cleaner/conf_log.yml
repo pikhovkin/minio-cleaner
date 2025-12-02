@@ -1,0 +1,23 @@
+LOGGING:
+  version: 1
+  disable_existing_loggers: false
+  formatters:
+    default:
+      (): pythonjsonlogger.orjson.OrjsonFormatter
+      format: '%(levelname)%(name)%(module)%(lineno)%(message)'
+      rename_fields:
+        levelname: level
+      timestamp: true
+  filters: {}
+  handlers:
+    stdout:
+      class: logging.StreamHandler
+      formatter: default
+      level: DEBUG
+      stream: ext://sys.stdout
+  loggers:
+    console:
+      handlers:
+      - stdout
+      level: ERROR
+      propagate: false

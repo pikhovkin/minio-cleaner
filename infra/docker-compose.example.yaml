@@ -1,0 +1,15 @@
+services:
+    minio-cleaner:
+        image: pikhovkin/minio-cleaner:last
+        environment:
+#            MINIO_CLEANER_LOGGING__loggers__console__level: DEBUG
+            MINIO_CLEANER_ENDPOINT: minio:9000
+            MINIO_CLEANER_ACCESS_KEY:
+            MINIO_CLEANER_SECRET_KEY:
+            MINIO_CLEANER_SECURE: True # True - https, False - http
+            MINIO_CLEANER_BUCKETS: "['bucket-name1', 'backet-name2']"
+            MINIO_CLEANER_OBJECT_TTL: 300 # seconds
+            MINIO_CLEANER_DELAY: 60 # seconds
+            MINIO_CLEANER_BATCH_OBJECTS_NUM: 100 # Number of batch objects
+            MINIO_CLEANER_MAX_PARALLEL_DELETING_BATCHES: 10
+        restart: unless-stopped

@@ -1,0 +1,4 @@
+dynaconf==3.2.12
+miniopy-async==1.23.4
+orjson==3.11.4
+python-json-logger==4.0.0

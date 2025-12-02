@@ -1,0 +1,212 @@
+[build-system]
+requires = ["hatchling", "hatch-requirements-txt >= 0.4.1, < 0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "minio-cleaner"
+dynamic = ["version", "dependencies", "optional-dependencies"]
+description = 'MinIO-cleaner of outdated objects'
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "Sergei Pikhovkin", email = "s@pikhovkin.ru" },
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+
+[tool.hatch.metadata.hooks.requirements_txt]
+files = [
+  "requirements/base.txt",
+]
+
+[tool.hatch.metadata.hooks.requirements_txt.optional-dependencies]
+dev = ["requirements/dev.txt"]
+
+[project.urls]
+Documentation = "https://github.com/pikhovkin/minio-cleaner#readme"
+Issues = "https://github.com/pikhovkin/minio-cleaner/issues"
+Source = "https://github.com/pikhovkin/minio-cleaner"
+
+[tool.hatch.version]
+path = "minio_cleaner/__about__.py"
+
+[tool.hatch.build]
+include = [
+  "minio_cleaner/",
+  "README.md",
+  "pyproject.toml",
+]
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+
+[tool.hatch.envs.default]
+dependencies = []
+
+[tool.hatch.envs.default.scripts]
+test = "pytest {args:minio_cleaner/tests}"
+
+[[tool.hatch.envs.all.matrix]]
+python = ["3.12"]
+
+[tool.hatch.envs.lint]
+python = "3.12"
+#detached = true
+template = "default"
+dependencies = [
+  "black >= 25.1.0, < 25.2",
+  "isort >= 6.0.1, < 6.1",
+  "mypy >= 1.15.0, <1.16",
+  "ruff >= 0.11.10, <0.12",
+]
+[tool.hatch.envs.lint.scripts]
+typing = """
+  mypy --install-types --non-interactive {args:minio_cleaner}
+"""
+style = [
+  "ruff check {args:minio_cleaner}",
+  "black --check --diff {args:minio_cleaner}",
+]
+fmt = [
+  "isort {args:minio_cleaner}",
+  "black {args:minio_cleaner}",
+#  "ruff format {args:minio_cleaner}",
+  "style",
+]
+all = [
+  "fmt",
+  "style",
+  "typing",
+]
+
+[tool.isort]
+profile = "black"
+line_length = 120
+known_first_party = [
+  "minio_cleaner",
+]
+skip = [
+  ".gitignore",
+  ".dockerignore",
+]
+
+[tool.mypy]
+python_version = "3.12"
+follow_imports = "skip"
+mypy_path = "minio_cleaner"
+
+[[tool.mypy.overrides]]
+module = [
+    "dynaconf.*",
+    "pythonjsonlogger.*",
+]
+ignore_missing_imports = true
+
+[tool.black]
+target-version = ["py312"]
+line-length = 120
+skip-string-normalization = true
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+indent-width = 4
+output-format = "concise"
+lint.select = [
+  "A",
+  "ARG",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "Q",
+  "RUF",
+  "S",
+  "T",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
+]
+lint.ignore = [
+  # Allow non-abstract empty methods in abstract base classes
+  "B027",
+  # Allow boolean positional values in function calls, like `dict.get(... True)`
+  "FBT003",
+  # Ignore checks for possible passwords
+  "S105", "S106", "S107",
+  # Ignore complexity
+  "C901", "PLR0911", "PLR0912", "PLR0913", "PLR0915",
+  # Allow single-line implicit string concatenation
+  # To avoid conflict with formatter
+  "ISC001",
+  # Allow 'mixedCase' (camelCase), used in json serialized fields
+  "N815",
+  # Allow strings with ambiguous letters
+  "RUF001",
+  # Allow shadowing python builtins
+  "A001",
+]
+lint.unfixable = [
+  # Don't touch unused imports
+  "F401",
+]
+extend-exclude = [
+]
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+line-ending = "auto"
+
+[tool.ruff.lint.isort]
+known-first-party = ["minio_cleaner"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-quotes]
+inline-quotes="single"
+
+[tool.ruff.lint.per-file-ignores]
+# Tests can use magic values, assertions, and relative imports
+"tests/**/*" = ["PLR2004", "S101", "TID252"]
+
+[tool.coverage.run]
+source_pkgs = ["minio_cleaner", "tests"]
+branch = true
+parallel = true
+omit = [
+  "minio_cleaner/__about__.py",
+]
+
+[tool.coverage.paths]
+genicam_framer = ["minio_cleaner", "*/conf"]
+tests = ["tests", "*/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]

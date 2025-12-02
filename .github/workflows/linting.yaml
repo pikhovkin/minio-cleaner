@@ -1,0 +1,18 @@
+name: linting
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Linting
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Hatch
+      run: |
+        pip install --upgrade pip
+        pip install hatch
+    - name: Run Linter
+      run: hatch run lint:all
